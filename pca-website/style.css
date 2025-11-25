@@ -1,0 +1,439 @@
+/* --- 1. BASE & THEME VARIABLES --- */
+:root {
+    /* Colors */
+    --primary-color: #3B82F6; /* Tailwind Blue-500 */
+    --accent-color: #10B981;  /* Tailwind Emerald-500 for secondary elements */
+    --text-color-light: #1F2937; /* Gray-900 */
+    --bg-color-light: #F9FAFB;   /* Gray-50 */
+    --card-bg-light: #ffffff;
+    --secondary-color: #6C757D;
+    --shadow-light: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    
+    /* Typography */
+    --font-heading: 'Alegreya', serif; /* Use Alegreya for headings */
+    --font-body: 'Arial', sans-serif;
+}
+
+/* Dark Theme Variables */
+[data-theme='dark'] {
+    --primary-color: #60A5FA; /* Blue-400 */
+    --accent-color: #34D399;  /* Emerald-400 */
+    --text-color-light: #E5E7EB; /* Gray-200 */
+    --bg-color-light: #0F172A;   /* Slate-900 */
+    --card-bg-light: #1E293B;  /* Slate-800 */
+    --shadow-light: 0 10px 20px rgba(0, 0, 0, 0.3), 0 4px 8px rgba(0, 0, 0, 0.1);
+    --secondary-color: #ADB5BD;
+}
+
+/* --- 2. GLOBAL RESET & TYPOGRAPHY --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    transition: background-color 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
+}
+
+body {
+    font-family: var(--font-body);
+    line-height: 1.6;
+    color: var(--text-color-light);
+    background-color: var(--bg-color-light);
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Headings */
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+}
+
+h2 {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+h3 {
+    font-size: 2rem;
+    margin-bottom: 25px;
+    color: var(--text-color-light);
+    border-bottom: 2px solid var(--accent-color);
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+/* --- 3. HEADER & NAVIGATION --- */
+header {
+    background: var(--card-bg-light);
+    box-shadow: var(--shadow-light);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(100, 100, 100, 0.1);
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0;
+}
+
+header h1 {
+    font-size: 1.75rem;
+    color: var(--primary-color);
+}
+
+nav a {
+    color: var(--text-color-light);
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 6px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+nav a:hover, nav a:focus-visible {
+    background-color: rgba(59, 130, 246, 0.1);
+    color: var(--primary-color);
+}
+
+#theme-toggle {
+    background: none;
+    border: none;
+    color: var(--text-color-light);
+    cursor: pointer;
+    font-size: 1.4rem;
+    padding: 10px;
+    border-radius: 50%;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+#theme-toggle:hover {
+    background-color: rgba(59, 130, 246, 0.15);
+    transform: rotate(10deg);
+}
+
+#theme-toggle:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+/* --- 4. GLOBAL COMPONENTS & BUTTONS --- */
+section {
+    padding: 100px 0;
+}
+
+.button {
+    padding: 12px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-block;
+    text-align: center;
+}
+
+.button:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+.primary-button {
+    background-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 6px rgba(59, 130, 246, 0.3);
+}
+
+.primary-button:hover {
+    background-color: #2563EB; 
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(59, 130, 246, 0.4);
+}
+
+.secondary-button {
+    background-color: transparent;
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.secondary-button:hover {
+    background-color: var(--primary-color);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.secondary-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* --- 5. HERO SECTION --- */
+.hero-section {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    min-height: calc(100vh - 80px);
+    padding-top: 50px;
+    padding-bottom: 50px;
+}
+
+.hero-text {
+    flex: 1;
+}
+
+.hero-text p {
+    font-size: 1.15rem;
+    margin-bottom: 30px;
+    color: var(--text-color-light);
+}
+
+.animation-container {
+    flex: 1;
+    text-align: center;
+    padding: 30px;
+    background: var(--card-bg-light);
+    border-radius: 16px;
+    box-shadow: var(--shadow-light);
+}
+
+/* --- PCA SVG VISUALIZATION --- */
+.pca-viz {
+    width: 350px;
+    height: 350px;
+    margin: 40px auto;
+    border: 2px dashed var(--secondary-color);
+    border-radius: 8px;
+}
+
+.data-point-svg {
+    transition: all 1.5s ease-in-out;
+}
+
+/* --- 6. CODE & MATH SECTION --- */
+.explanation-box {
+    padding: 25px;
+    margin-bottom: 30px;
+    border-left: 6px solid var(--accent-color);
+    background-color: var(--card-bg-light);
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.explanation-box p {
+    margin-bottom: 10px;
+}
+
+.math-section ol, .math-section ul {
+    list-style-position: inside;
+    padding-left: 20px;
+    margin-top: 15px;
+}
+.math-section li {
+    margin-bottom: 10px;
+}
+
+.code-box {
+    background-color: #1F2937; 
+    padding: 25px;
+    border-radius: 12px;
+    overflow-x: auto;
+    box-shadow: var(--shadow-light);
+}
+
+.code-box pre code {
+    color: #F9FAFB;
+    font-family: 'Consolas', monospace;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* --- 7. APPLICATIONS SECTION --- */
+.apps-section {
+    padding-top: 60px;
+    padding-bottom: 100px;
+}
+
+.app-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.app-card {
+    background-color: var(--card-bg-light);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-light);
+    border-top: 4px solid var(--primary-color);
+    transition: transform 0.3s ease, border-top-color 0.3s ease;
+}
+
+.app-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    border-top-color: var(--accent-color);
+}
+
+.app-card h4 {
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+/* --- 8. FOOTER --- */
+footer {
+    text-align: center;
+    padding: 30px 0;
+    border-top: 1px solid rgba(100, 100, 100, 0.1);
+    background-color: var(--card-bg-light);
+    color: var(--secondary-color);
+    font-size: 0.9rem;
+}
+
+/* --- 9. INFO POPUP STYLES --- */
+.info-trigger {
+    cursor: help;
+    border-bottom: 2px dashed var(--accent-color);
+    font-weight: bold;
+    color: var(--primary-color);
+    padding-bottom: 2px;
+    transition: color 0.2s;
+}
+
+.info-trigger:hover {
+    color: var(--accent-color);
+}
+
+#info-popup {
+    position: fixed; 
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--card-bg-light);
+    border: 1px solid var(--primary-color);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    padding: 20px 30px;
+    max-width: 450px;
+    z-index: 200; 
+    border-radius: 10px;
+    transition: opacity 0.3s, visibility 0.3s, transform 0.3s;
+}
+
+#info-popup h4 {
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    border-bottom: none;
+    display: block;
+}
+
+#close-popup-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--secondary-color);
+}
+
+/* Hidden state for popup */
+.info-popup-hidden {
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, -50%) scale(0.95);
+}
+
+/* ================================================= */
+/* 10. MEDIA QUERIES (RESPONSIVENESS)     */
+/* ================================================= */
+
+/* Small devices (Phones, less than 768px) */
+@media (max-width: 767px) {
+    
+    .container {
+        padding: 0 15px;
+    }
+    .nav-content {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 10px 0;
+    }
+    header h1 {
+        margin-bottom: 10px;
+        width: 100%;
+        text-align: center;
+    }
+    nav {
+        display: none;
+    }
+    #theme-toggle {
+        position: absolute;
+        top: 10px;
+        right: 15px;
+        margin: 0;
+    }
+
+    /* Hero adjustments */
+    .hero-section {
+        flex-direction: column;
+        text-align: center;
+        min-height: auto;
+    }
+    .hero-text {
+        order: 2;
+    }
+    .animation-container {
+        order: 1; 
+        margin-bottom: 40px;
+        width: 100%;
+    }
+    .pca-viz {
+        width: 250px;
+        height: 250px;
+    }
+    h2 {
+        font-size: 2rem;
+    }
+    section {
+        padding: 60px 0;
+    }
+}
+
+/* Medium devices (Tablets, 768px to 1024px) */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .hero-section {
+        flex-direction: column;
+        gap: 40px;
+    }
+    .hero-text {
+        text-align: center;
+    }
+    .animation-container {
+        width: 80%;
+    }
+    .app-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+/* Large devices (Desktops, 1025px and up) */
+@media (min-width: 1025px) {
+    .app-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

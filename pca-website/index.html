@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PCA: Principal Component Analysis Showcase</title>
+    <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container nav-content">
+            <h1>PCA Showcase</h1>
+            <nav>
+                <a href="#hero">Concept</a>
+                <a href="#math">Math</a>
+                <a href="#code">Code & Demo</a>
+                <a href="#apps">Applications</a>
+            </nav>
+            <button id="theme-toggle" aria-label="Toggle dark and light theme">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="container hero-section">
+            <div class="hero-text">
+                <h2>Dimensionality Reduction Made Simple</h2>
+                <p>
+                    PCA, or **Principal Component Analysis**, is a technique used to **simplify high-dimensional data** while retaining its most important information. Think of it as finding the best single shadow cast by a complex 3D object to capture its most essential shape.
+                    <br><br>
+                    It works by transforming correlated variables into a smaller set of **uncorrelated variables** called Principal Components (PCs). We use it because simpler data runs faster and often reveals clearer patterns.
+                </p>
+                <a href="#code" class="button primary-button">See the Live Demo</a>
+            </div>
+            <div class="animation-container">
+                <h3>2D to 1D Compression</h3>
+                <div class="pca-viz" id="pca-visualization">
+                    </div>
+                <button id="run-animation-btn" class="button secondary-button">Run Projection Animation</button>
+            </div>
+        </section>
+
+        <section id="math" class="container math-section">
+            <h3>🔬 The Math Behind PCA: Why We Use It</h3>
+            <div class="explanation-box">
+                <p>
+                    We use PCA primarily to find **variance**. A Principal Component is simply a direction (a vector) in the data that captures the maximum possible variance.
+                </p>
+                <ol>
+                    <li>
+                        <strong>Step 1: Standardization.</strong> Data must be scaled to have a mean ($\mu$) of 0 and a standard deviation ($\sigma$) of 1.
+                    </li>
+                    <li>
+                        <strong>Step 2: Covariance Matrix ($\Sigma$).</strong> We calculate $\Sigma$, which shows how the variables vary together. High covariance means variables are highly correlated.
+                    </li>
+                    <li>
+                        <strong>Step 3: Eigenvalues ($\lambda$) and Eigenvectors ($v$).</strong> This is the core. We solve the equation $\Sigma v = \lambda v$.
+                        <ul>
+                            <li>The **Eigenvectors ($v$)** are the new directions (the **Principal Components**).</li>
+                            <li>The **Eigenvalues ($\lambda$)** represent the **variance** captured by each eigenvector.</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <strong>Step 4: Projection.</strong> We select the top $k$ eigenvectors (those with the largest $\lambda$) and project the original data onto this new, lower-dimensional subspace.
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section id="code" class="container code-section">
+            <h3>💻 Full ML Workflow Code & Demo</h3>
+            
+            <div class="explanation-box">
+                <p>
+                    The ML setup requires specific steps. Click the highlighted terms for deep dives into their purpose:
+                </p>
+                <p>
+                    1.  **<span class="info-trigger" data-key="decomposition">Decomposition</span>**: The core task.
+                    2.  Why it's **<span class="info-trigger" data-key="pca_name">called PCA</span>**: Understanding the name.
+                    3.  Need for **<span class="info-trigger" data-key="preprocessing">Preprocessing</span>**: Why raw data isn't ready.
+                    4.  Choosing **<span class="info-trigger" data-key="standard_scaler">StandardScaler</span>**: When to use it over **<span class="info-trigger" data-key="minmax_diff">MinMaxScaler</span>**.
+                </p>
+            </div>
+
+            <div class="code-box">
+                <pre><code class="language-python">
+import pandas as pd
+from sklearn.decomposition import PCA
+from sklearn.preprocessing import StandardScaler
+import matplotlib.pyplot as plt
+
+# 1. Create a Dummy Dataset
+data = pd.DataFrame({
+    'Feature_A': [10, 12, 15, 18, 20, 22],
+    'Feature_B': [1, 3, 5, 4, 7, 8],
+    'Feature_C': [50, 48, 45, 42, 40, 38] 
+})
+print("Original Data Head:")
+print(data.head())
+
+# 2. Standardize the Data (Essential Pre-processing)
+scaler = StandardScaler()
+scaled_data = scaler.fit_transform(data)
+
+# 3. Apply PCA (Reducing 3 features to 2 Principal Components)
+pca = PCA(n_components=2)
+principal_components = pca.fit_transform(scaled_data)
+
+pca_df = pd.DataFrame(data = principal_components, columns = ['PC1', 'PC2'])
+print("\nPCA Transformed Data Head:")
+print(pca_df.head())
+
+# 4. Plotting the Variance (Optional but insightful)
+explained_variance = pca.explained_variance_ratio_
+plt.figure(figsize=(6,4))
+plt.bar(range(1, 3), explained_variance, alpha=0.7, color='skyblue')
+plt.title('Explained Variance by Principal Component')
+plt.xlabel('Principal Component')
+plt.ylabel('Variance Ratio')
+plt.show()
+                </code></pre>
+            </div>
+        </section>
+
+        <section id="apps" class="container apps-section">
+            <h3>🚀 Applications of PCA: Why and Where We Use It</h3>
+            <div class="app-grid">
+                <div class="app-card">
+                    <h4>Why: Speed and Efficiency</h4>
+                    <p>By reducing the data dimensions (features), we significantly **reduce computational cost**, allowing models to train and execute much faster.</p>
+                </div>
+                <div class="app-card">
+                    <h4>Where: Feature Extraction</h4>
+                    <p>It's used to extract the most meaningful information, creating a smaller set of **uncorrelated features** that often leads to better machine learning model performance.</p>
+                </div>
+                <div class="app-card">
+                    <h4>Where: Image Processing</h4>
+                    <p>It can be used for **image compression** and **facial recognition** by mapping high-dimensional pixel data onto a low-dimensional "eigenspace."</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 PCA Professional Showcase</p>
+    </footer>
+
+    <div id="info-popup" class="info-popup-hidden">
+        <button id="close-popup-btn">&times;</button>
+        <h4></h4>
+        <p></p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
